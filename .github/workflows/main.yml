@@ -1,0 +1,23 @@
+
+name: RDP
+on:
+  workflow_dispatch:
+
+jobs:
+  secure-rdp:
+    runs-on: windows-latest
+    timeout-minutes: 600
+
+    steps:
+      - name: Install Node, Python, Git
+        shell: pwsh
+        run: |
+          choco install nodejs-lts python git 7zip -y --no-progress
+          $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+          node --version
+          npm --version
+          python --version
+          git --version
+
+      # Mantenha aqui os demais steps do seu código original,
+      # sem alterações.
